@@ -16,19 +16,24 @@ A lightweight, searchable hub for my university study notes, hosted directly on 
 ## Subjects & Contents
 
 ### Communication
-* [ETE 01](https://venz-x.github.io/notes/#communication/ETE_01_v2.html)
-* [ETE 02](https://venz-x.github.io/notes/#communication/ETE_02_v2.html)
-* [ETE 03](https://venz-x.github.io/notes/#communication/ETE_03_v2.html)
-* [ETE 04](https://venz-x.github.io/notes/#communication/ETE_04_v2.html)
+* [ETE 01](https://venz-x.github.io/notes/#communication/ETE_01.html)
+* [ETE 02](https://venz-x.github.io/notes/#communication/ETE_02.html)
+* [ETE 03](https://venz-x.github.io/notes/#communication/ETE_03.html)
+* [ETE 04](https://venz-x.github.io/notes/#communication/ETE_04.html)
+* [ETE 05](https://venz-x.github.io/notes/#communication/ETE_05.html)
+* [ETE 06](https://venz-x.github.io/notes/#communication/ETE_06.html)
 
 ### Computer Architecture
-* [Computer Architecture 01](https://venz-x.github.io/notes/#computer-arch/com-arch_01_v2.html)
+* [Computer Architecture 01](https://venz-x.github.io/notes/#computer-arch/com-arch_01.html)
+* [Computer Architecture 02](https://venz-x.github.io/notes/#computer-arch/com-arch_02.html)
 
 ### Microprocessor
 * [8086 Memory Banking](https://venz-x.github.io/notes/#microprocessor/8086-memory-banking.html)
 * [Micro 01–02](https://venz-x.github.io/notes/#microprocessor/Micro-01-02.html)
 * [Micro 03](https://venz-x.github.io/notes/#microprocessor/Micro-03.html)
 * [Micro 04](https://venz-x.github.io/notes/#microprocessor/Micro-04.html)
+* [Micro 05](https://venz-x.github.io/notes/#microprocessor/Micro-05.html)
+* [Micro 06](https://venz-x.github.io/notes/#microprocessor/Micro-06.html)
 
 ---
 
@@ -57,14 +62,19 @@ A lightweight, searchable hub for my university study notes, hosted directly on 
 notes/
 ├── index.html
 ├── communication/
-│   ├── ETE_01_v2.html
-│   ├── ETE_02_v2.html
-│   ├── ETE_03_v2.html
-│   └── ETE_04_v2.html
+│   ├── ETE_01.html
+│   ├── ETE_02.html
+│   ├── ETE_03.html
+│   ├── ETE_04.html
+│   ├── ETE_05.html
+│   └── ETE_06.html
 ├── computer-arch/
-│   └── com-arch_01_v2.html
+│   ├── com-arch_01.html
+│   └── com-arch_02.html
 └── microprocessor/
     ├── 8086-memory-banking.html
     ├── Micro-01-02.html
     ├── Micro-03.html
-    └── Micro-04.html
+    ├── Micro-04.html
+    ├── Micro-05.html
+    └── Micro-06.html
