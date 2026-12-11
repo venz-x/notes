@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Binary Multiplication &amp; Division</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: one typeset handout column; every figure is a plate that scrolls sideways on a phone instead of shrinking. */
+:root{
+  --paper:#FFFFFF; --ink:#111827; --rule:#E5E7EB;
+  --navy:#1E3A8A; --teal:#0D9488; --mute:#4B5563;
+  --navy-t:#E6EAF5; --teal-t:#DCF2EF; --grey-t:#F3F4F6;
+  --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono","Fira Code",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding-block:48px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,.eyebrow,figcaption,th,.box-t{font-family:var(--sans)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);font-weight:600;margin:0}
+.top{border-bottom:3px solid var(--navy);padding-bottom:28px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.08;margin:10px 0 16px;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.lede{max-width:62ch;color:var(--mute);margin:0}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 36px;margin:26px 0 0;padding:0;list-style:none;max-width:none}
+.toc li{margin:0}
+.toc a{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font-family:var(--sans);font-size:15px;font-weight:500;line-height:1.35}
+.toc a b{color:var(--navy);min-width:66px;font-weight:600}
+.toc a:hover{color:var(--navy)}
+a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.mod{margin-top:68px;padding-top:30px;border-top:1px solid var(--rule)}
+.mod.first{margin-top:34px;border-top:0;padding-top:0}
+.mh{margin-bottom:22px}
+h2{font-size:clamp(24px,3.8vw,32px);line-height:1.18;margin:6px 0 0;font-weight:700;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;color:var(--navy);margin:36px 0 10px;font-weight:600;text-wrap:balance}
+p{margin:0 0 14px;max-width:70ch}
+ul,ol{max-width:70ch;margin:0 0 16px;padding-left:1.4em}
+li{margin:5px 0}
+sub,sup{line-height:0}
+code{font-family:var(--mono);font-size:.84em;background:var(--grey-t);padding:1px 5px;border-radius:3px;white-space:nowrap}
+.eq{margin:8px 0 16px;padding-left:1.4em;font-size:18px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 .2em;font-size:.95em}
+.frac span:first-child{border-bottom:1.5px solid var(--ink);padding:0 .35em}
+.scroll{overflow-x:auto;max-width:100%}
+table.t{border-collapse:collapse;width:100%;min-width:520px;font-family:var(--sans);font-size:14px;margin:6px 0 18px}
+table.t th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 14px 8px 0;vertical-align:bottom}
+table.t td{border-bottom:1px solid var(--rule);padding:9px 14px 9px 0;vertical-align:top;line-height:1.45}
+.box{border:1px solid var(--rule);border-top:2px solid var(--navy);padding:16px 20px 14px;margin:26px 0;max-width:70ch}
+.box.note{background:var(--navy-t);border-color:transparent}
+.box-t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--navy);margin:0 0 8px}
+.box p:last-child,.box ol,.box ul{margin-bottom:0}
+.fig{margin:28px 0}
+.fig .scroll{border:1px solid var(--rule);padding:12px 10px 8px}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:13.5px;line-height:1.5;color:var(--mute);margin-top:10px;max-width:72ch}
+.fig figcaption b{color:var(--ink)}
+svg .t{font-family:var(--sans)}
+svg .m{font-family:var(--mono)}
+svg .halo{paint-order:stroke;stroke:#FFFFFF;stroke-width:6px;stroke-linejoin:round}
+.pair{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center;margin:14px 0 18px}
+.pair .fig{margin:0}
+.fig.gate{flex:0 0 auto;width:min(230px,100%)}
+.fig.gate .scroll{padding:10px 8px 6px}
+table.tt{border-collapse:collapse;font-family:var(--mono);font-size:15px;margin:0}
+table.tt th{font-family:var(--sans);font-size:12px;letter-spacing:.06em;color:var(--mute);font-weight:600;border-bottom:2px solid var(--ink);padding:6px 18px;text-align:center}
+table.tt td{border-bottom:1px solid var(--rule);padding:6px 18px;text-align:center}
+table.tt th:last-child{color:var(--navy)}
+table.tt td:last-child{font-weight:700;color:var(--navy)}
+table.map{min-width:420px;max-width:560px}
+table.map td{font-variant-numeric:tabular-nums}
+table.map tr.hl td{background:var(--navy-t);font-weight:700;border-top:2px solid var(--navy);border-bottom:2px solid var(--navy)}
+@page{size:A4;margin:16mm}
+@media print{
+  body{font-size:11pt}
+  .wrap{max-width:none;padding:0}
+  .mod{break-before:page;margin-top:0;border-top:0;padding-top:0}
+  .mod.first{break-before:auto}
+  .fig,.box,table.t,table.tt{break-inside:avoid}
+  .scroll{overflow:visible}
+  .fig svg{min-width:0 !important}
+  a{color:inherit}
+}
+/* <style> */
+table.tr{border-collapse:collapse;width:100%;min-width:780px;font-family:var(--sans);font-size:13px;margin:6px 0 14px}
+table.tr th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border-bottom:2px solid var(--ink);padding:7px 12px 7px 0}
+table.tr td{border-bottom:1px solid var(--rule);padding:7px 12px 7px 0;vertical-align:top;line-height:1.45}
+table.tr td.m{font-family:var(--mono);font-size:14px;white-space:nowrap;letter-spacing:.05em}
+table.tr td.k{font-weight:600;color:var(--navy);white-space:nowrap}
+table.tr td:last-child{min-width:300px}
+u.d{text-decoration:none;background:var(--teal-t);border-bottom:2px solid var(--teal);font-weight:700;color:#0A5F57}
+.badge{font-family:var(--sans);font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:#fff;padding:2px 8px;border-radius:3px;vertical-align:middle;margin-left:6px;white-space:nowrap}
+table.wt{border-collapse:collapse;font-family:var(--mono);font-size:14px;margin:4px 0 2px}
+table.wt td{text-align:center;padding:2px 7px;min-width:34px}
+table.wt td.w{color:var(--mute);font-size:12px;border-bottom:1px solid var(--ink)}
+table.wt td.b{font-weight:700;color:var(--navy);font-size:16px}
+table.wt td.g{padding-left:18px;border-left:2px solid var(--teal)}
+.sum{font-family:var(--mono);font-size:14px;margin:2px 0 14px}
+.setup{font-size:15px;margin:0 0 6px}
+.cmp td:first-child{font-weight:600;color:var(--navy)}
+@media print{table.tr{min-width:0}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111827"/></marker></defs></svg>
+<div class="wrap"><header class="top"><p class="eyebrow">Computer architecture &middot; Lecture handout &middot; By <span class="badge">Nazmul Hasan</p><h1>Binary Multiplication &amp; Division</h1>
+<p class="lede">Signed and unsigned numbers, unsigned multiplication, Booth&rsquo;s algorithm, restoring division and non-restoring division. Every trace has a Debugging column saying what is checked and how each step is executed. Problems tagged <span class="badge" style="margin:0">Extra Example</span> are additions, not from the lecture.</p>
+<ul class="toc"><li><a href="#m1"><b>Module 1</b><span>Unsigned vs signed numbers, fast 2&rsquo;s complement</span></a></li><li><a href="#m2"><b>Module 2</b><span>Unsigned binary multiplication</span></a></li><li><a href="#m3"><b>Module 3</b><span>Negative numbers &amp; Booth&rsquo;s algorithm</span></a></li><li><a href="#m4"><b>Module 4</b><span>Division setup &amp; restoring division</span></a></li><li><a href="#m5"><b>Module 5</b><span>Non-restoring division &amp; comparison</span></a></li></ul></header>
+<div class="box note"><p class="box-t">Prerequisite recap &middot; 4-bit bidirectional shift register with parallel load</p><p>The shifts in every algorithm below are done by a register $A_0A_1A_2A_3$ with two mode inputs selecting one of four operations: <b>Hold</b> (no change), <b>Right Shift</b> <code>RS</code>, <b>Left Shift</b> <code>LS</code>, and <b>Parallel Load</b>. Multiplication uses <code>RS</code>; division uses <code>LS</code>; parallel load writes the sum from the adder back into $A$.</p></div>
+
+<section class="mod first" id="m1"><header class="mh"><p class="eyebrow">Module 1</p><h2>Unsigned vs signed numbers &amp; fast 2&rsquo;s complement conversion</h2></header>
+<ul><li><b>Unsigned:</b> no sign bit, every bit is magnitude (e.g. 1, 13, 14).</li><li><b>Signed (2&rsquo;s complement):</b> the MSB is the sign bit. MSB $=0\Rightarrow$ positive (+); MSB $=1\Rightarrow$ negative (&minus;).</li></ul>
+<div class="box"><p class="box-t">Bit-width rule</p><p>Convert the <b>larger-magnitude</b> number first. That fixes the minimum signed width $N$ (smallest $N$ with $-2^{N-1}\le v\le 2^{N-1}-1$). Write the smaller number in the <b>same</b> $N$ bits.</p></div>
+<h3>Negative-weight MSB trick</h3>
+<p>In an $n$-bit 2&rsquo;s complement number the MSB has weight $-2^{n-1}$ and every other bit has its usual positive weight $+2^{n-2},\dots,+2^1,+2^0$. To write a negative number $-x$: start from the MSB weight, then find the positive bits that make up the gap, e.g. $-9$ in 5 bits: $-16+7$, and $7=4+2+1$, so <code>10111</code>.</p>
+<div id="conv"></div>
+<p>Sign extension: copying the MSB to the left keeps the value, so <code>10100</code> (5-bit) becomes <code>110100</code> (6-bit); check $-32+16+4=-12$.</p></section>
+
+<section class="mod" id="m2"><header class="mh"><p class="eyebrow">Module 2 &middot; Lectures Nov 19 / Nov 21 / Nov 26, 2026</p><h2>Unsigned binary multiplication</h2></header>
+<p>Same idea as long multiplication: for each multiplier bit, add the multiplicand if the bit is 1, then move on one position. Hardware shifts the partial product right instead of shifting $M$ left.</p>
+<ul><li>$M$ = multiplicand, $Q$ = multiplier, $A$ = accumulator (starts $0\ldots0$, same width as $M$, $Q$).</li><li>$C$ = 1-bit carry register (starts 0). It catches the carry out of $A+M$ so the sum is not lost.</li><li>$N$ = count = bit-width of $M$ and $Q$.</li></ul>
+<div class="box"><p class="box-t">Algorithm</p><ol><li>$C\leftarrow0,\ A\leftarrow0,\ M\leftarrow$ multiplicand, $Q\leftarrow$ multiplier, $N\leftarrow$ bits.</li><li>Check $Q_0$. If $Q_0=0$: only <code>RS(C,A,Q)</code> (0 enters $C$). If $Q_0=1$: $C,A\leftarrow A+M$, then <code>RS(C,A,Q)</code>.</li><li>$N\leftarrow N-1$. When $N=0$ stop. The product is in <b>$AQ$</b> (ignore $C$).</li></ol></div>
+<div id="f-um"></div><div id="u-probs"></div></section>
+
+<section class="mod" id="m3"><header class="mh"><p class="eyebrow">Module 3</p><h2>Multiplying negative numbers &amp; Booth&rsquo;s algorithm</h2></header>
+<h3>Why the unsigned algorithm fails</h3>
+<p>The unsigned method treats every bit as positive. In 2&rsquo;s complement the MSB of $Q$ has weight $-2^{n-1}$, so the last partial product must be <i>subtracted</i>, not added. Also <code>RS</code> fills the top with 0, which would turn a negative partial product positive. E.g. <code>1101</code> is 13 unsigned but $-3$ signed.</p>
+<ul><li><b>Solution 1:</b> convert to positive if required, multiply as above, and if the original signs differed, negate the answer.</li><li><b>Solution 2:</b> <b>Booth&rsquo;s algorithm</b> handles positive and negative 2&rsquo;s complement numbers uniformly. A run of 1s in $Q$ is $+2^{k}-2^{j}$, so it needs one subtraction at the start of the run and one addition after its end.</li></ul>
+<div class="box"><p class="box-t">Booth&rsquo;s rules</p><p>Registers: $M$, $-M$ (2&rsquo;s complement of $M$), $Q$, $A=0\ldots0$, $Q_{-1}=0$ (extra bit right of $Q_0$), $N$ = bits. Subtraction is done as $A\leftarrow A+(-M)$ in 2&rsquo;s complement; any carry-out is discarded.</p><ol><li><code>10</code>: $A\leftarrow A-M$, then <code>ARS(A,Q,Q&#8331;&#8321;)</code>.</li><li><code>01</code>: $A\leftarrow A+M$, then <code>ARS</code>.</li><li><code>00</code> or <code>11</code>: only <code>ARS</code>.</li><li>$N\leftarrow N-1$; at $N=0$ the signed product is in <b>$AQ$</b> (ignore $Q_{-1}$).</li></ol><p><code>ARS</code> = arithmetic right shift: the MSB of $A$ stays (sign preserved), $A_0\to Q_{MSB}$, $Q_0\to Q_{-1}$.</p></div>
+<div id="f-bt"></div><div id="b-probs"></div></section>
+
+<section class="mod" id="m4"><header class="mh"><p class="eyebrow">Module 4 &middot; Lecture Dec 3, 2026</p><h2>Division setup &amp; restoring division</h2></header>
+<p>Two hardware methods: <b>restoring</b> and <b>non-restoring</b>. Both start the same way.</p>
+<ol><li><b>S1:</b> write dividend ($Q$) and divisor ($M$) as unsigned, padded to the same length $n$.</li><li><b>S2:</b> add one extra leading 0 to $M$ and $A$ (both $n+1$ bits), set $A=0\ldots0$ and precompute $-M$. Reason: $A-M$ can be negative, and with only $n$ bits a negative result is indistinguishable from a large positive one. The extra bit makes the MSB of $A$ a reliable sign.</li><li><b>S3:</b> loop $N=n$ times. Result: $Q$ = quotient, $A$ = remainder.</li></ol>
+<div class="box"><p class="box-t">Restoring division, each cycle</p><ol><li><code>LS(A,Q)</code>, leaving $Q_0$ blank (<code>_</code>).</li><li>$A\leftarrow A-M$, i.e. $A+(-M)$.</li><li>MSB of $A=0$ (+): $Q_0\leftarrow1$. MSB $=1$ (&minus;): $Q_0\leftarrow0$ and <b>restore</b> $A\leftarrow A+M$.</li></ol></div>
+<div id="f-rd"></div><div id="r-probs"></div></section>
+
+<section class="mod" id="m5"><header class="mh"><p class="eyebrow">Module 5</p><h2>Non-restoring division</h2></header>
+<p>Restoring division wastes an addition whenever $A-M$ goes negative. Non-restoring skips it: if the shifted-left value is negative, the next cycle <b>adds</b> $M$ instead. This is equivalent because restoring then shifting and subtracting gives $2(A+M)-M=2A+M$.</p>
+<div class="box"><p class="box-t">Steps S1&ndash;S7</p><ol><li><b>S1&ndash;S3:</b> as restoring (n-bit $Q$, $(n+1)$-bit $M$ and $A$, loop $N$ times).</li><li><b>S4:</b> <code>LS(A,Q)</code>, $Q_0$ blank.</li><li><b>S5:</b> if $A$ is + (MSB 0): $A\leftarrow A-M$. If $A$ is &minus; (MSB 1): $A\leftarrow A+M$.</li><li><b>S6:</b> if the new $A$ is +: $Q_0\leftarrow1$; if &minus;: $Q_0\leftarrow0$.</li><li><b>S7 (after the last cycle only):</b> if $A$ is &minus;, do one final $A\leftarrow A+M$ ($Q$ unchanged). If +, nothing.</li></ol></div>
+<div id="f-nr"></div><div id="n-probs"></div>
+<h3>Restoring vs non-restoring</h3>
+<div class="scroll"><table class="t cmp"><thead><tr><th>Aspect</th><th>Restoring</th><th>Non-restoring</th></tr></thead><tbody>
+<tr><td>Arithmetic per cycle</td><td>Subtract, plus an add if the result was negative (up to 2)</td><td>Exactly one add or subtract</td></tr>
+<tr><td>When restoration happens</td><td>Inside every cycle where $A-M<0$</td><td>Never inside the loop; at most once after it (S7)</td></tr>
+<tr><td>Sign check</td><td>Sign of $A$ after subtracting decides $Q_0$ and restore</td><td>Sign of $A$ before the op picks add/subtract; sign after sets $Q_0$</td></tr>
+<tr><td>Speed / hardware</td><td>Slower, simpler control</td><td>Faster and cheaper per cycle, slightly more control logic</td></tr></tbody></table></div></section></div>
+<script>
+const P=(v,w)=>v.toString(2).padStart(w,'0'),T=(v,w)=>P(v&((1<<w)-1),w),sv=b=>parseInt(b,2)-(b[0]=='1'?2**b.length:0);
+const add=(a,b)=>{const w=a.length,s=parseInt(a,2)+parseInt(b,2);return{r:P(s&((1<<w)-1),w),c:(s>>w)&1}};
+const cy=(s)=>(s.c?'(1)':'')+s.r;
+function uns(M,Q,n){const m=P(M,n);let C='0',A='0'.repeat(n),q=P(Q,n);const R=[['Init',C,A,q,`Load registers: C=0, A=${A}, Q=multiplier, M=multiplicand, N=${n}.`,1]];
+for(let k=1;k<=n;k++){const q0=q[n-1];let d='';
+ if(q0=='1'){const s=add(A,m);A=s.r;C=''+s.c;R.push([k+'a',C,A,q,`<b>What:</b> Q₀=1, so add. <b>How:</b> A+M = ${A==s.r&&0?'':''}${R[R.length-1][2]} + ${m} = ${cy(s)}; carry ${s.c} is stored in C.`,1]);d='<b>Then:</b> '}
+ else d='<b>What:</b> Q₀=0, so no addition. <b>How:</b> ';
+ const lo=A[n-1];q=lo+q.slice(0,n-1);A=C+A.slice(0,n-1);C='0';
+ R.push([k+(q0=='1'?'b':''),C,A,q,d+`RS(C,A,Q): C→A MSB, A₀(${lo})→Q MSB, Q₀(${q0}) drops out, 0→C.`,k<n?1:0])}
+return{R,m,AQ:R[R.length-1][2]+R[R.length-1][3]}}
+function bth(Mv,Qv,n){const m=T(Mv,n),nm=T(-Mv,n);let A='0'.repeat(n),q=T(Qv,n),qm='0';const R=[['Init',A,q,qm,`A=0, Q₋₁=0, N=${n}.`,1]];
+for(let k=1;k<=n;k++){const pr=q[n-1]+qm;let d=`<b>What:</b> (Q₀,Q₋₁)=${pr}. `,op=0;
+ if(pr=='10'||pr=='01'){const s=add(A,pr=='10'?nm:m);op=1;R.push([k+'a',s.r,q,qm,d+(pr=='10'?`Subtract: A−M = A+(−M) = ${A} + ${nm} = ${cy(s)}; carry-out discarded.`:`Add: A+M = ${A} + ${m} = ${cy(s)}; carry-out discarded.`),1]);A=s.r;d='<b>Then:</b> '}
+ else d+='Equal bits, so no add/subtract. ';
+ const lo=A[n-1],ql=q[n-1];q=lo+q.slice(0,n-1);const old=qm;qm=ql;A=A[0]+A.slice(0,n-1);
+ R.push([k+(op?'b':''),A,q,qm,d+`<b>How:</b> ARS: A keeps sign bit (${A[0]}) and shifts right; A₀(${lo})→Q MSB; Q₀(${ql})→Q₋₁; old Q₋₁(${old}) drops.`,k<n?1:0])}
+return{R,m,nm,AQ:A+q}}
+function div(dd,dv,rest){const n=Math.max(dd.toString(2).length,dv.toString(2).length),m=P(dv,n+1),nm=T(-dv,n+1);let q=P(dd,n),A='0'.repeat(n+1);const Q0=q;const R=[['Init',A,q,`A=0 (${n+1} bits), Q=dividend, M=divisor with extra sign bit, N=${n}.`,0]];let s7=null;
+const sg=a=>a[0]=='0'?'Positive (+)':'Negative (−)';
+for(let k=1;k<=n;k++){const o=A[0],mv=q[0];A=A.slice(1)+q[0];q=q.slice(1)+'_';
+ R.push([k+'.LS',A,q,`<b>LS(A,Q):</b> A's old MSB(${o}) drops, Q MSB(${mv})→A₀, Q₀ left blank.`+(rest?'':` <b>What:</b> A is ${sg(A)} (MSB=${A[0]}), so ${A[0]=='0'?'subtract M':'add M'} next.`),rest?0:1]);
+ if(rest){const s=add(A,nm),neg=s.r[0]=='1';R.push([k+'.A−M',s.r,q,`<b>What:</b> test A−M. <b>How:</b> ${A} + ${nm} = ${cy(s)} (carry dropped). MSB=${s.r[0]} → ${sg(s.r)}.`,1]);
+  if(neg){q=q.slice(0,-1)+'0';R.push([k+'.set',A,q,`<b>Negative:</b> Q₀=0 and <b>restore</b> A+M = ${s.r} + ${m} = ${add(s.r,m).r} (old A recovered).`,0])}
+  else{A=s.r;q=q.slice(0,-1)+'1';R.push([k+'.set',A,q,`<b>Positive:</b> Q₀=1, keep A (no restore).`,0])}}
+ else{const sub=A[0]=='0',s=add(A,sub?nm:m),b=s.r[0]=='0'?'1':'0';const was=A;A=s.r;q=q.slice(0,-1)+b;
+  R.push([k+'.op',A,q,`<b>How:</b> ${sub?'A−M = A+(−M)':'A+M'} = ${was} + ${sub?nm:m} = ${cy(s)}${s.c?' (carry dropped)':''}. Result is ${sg(A)} (MSB=${A[0]}) → Q₀=${b}.`,1])}}
+if(!rest){if(A[0]=='1'){const s=add(A,m);R.push(['S7',s.r,q,`<b>What:</b> final A is Negative → restore once. <b>How:</b> A+M = ${A} + ${m} = ${cy(s)}.`,0]);A=s.r;s7=1}else R.push(['S7',A,q,'<b>What:</b> final A is Positive (+) → no restoration needed.',0])}
+return{R,n,m,nm,Q0,A,q,s7,qv:parseInt(q,2),rv:parseInt(A,2)}}
+
+const $$=(id,h)=>{document.getElementById(id).innerHTML=h};
+const U=(s,i)=>s.slice(0,i)+'<u class="d">'+s[i]+'</u>'+s.slice(i+1);
+function wt(b,sg,g){const n=b.length,w=[...b].map((_,i)=>(sg&&i==0?-1:1)*2**(n-1-i));let t=0,tm=[];
+ b.split('').forEach((x,i)=>{if(x=='1'){t+=w[i];tm.push(w[i])}});
+ const c=(i)=>g&&i==g?' g':'';
+ return`<div class="scroll"><table class="wt"><tr>${w.map((x,i)=>`<td class="w${c(i)}">${x<0?'−'+(-x):x}</td>`).join('')}</tr><tr>${[...b].map((x,i)=>`<td class="b${c(i)}">${x}</td>`).join('')}</tr></table></div><p class="sum">= ${tm.join(' + ').replace(/\+ -/g,'− ').replace(/^-/,'−')} = <b>${t}</b></p>`}
+const hd=(...c)=>'<thead><tr>'+c.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead>';
+const card=(id,t,ex,setup,tbl,ver)=>`<h3>${id} &mdash; ${t}${ex?'<span class="badge">Extra Example</span>':''}</h3><p class="setup">${setup}</p><div class="scroll"><table class="tr">${tbl}</table></div>${ver}`;
+const V=(h)=>`<div class="box note"><p class="box-t">Verification</p>${h}</div>`;
+// Module 1
+{const L=[['1101','4-bit'],['0101','4-bit'],['10111','5-bit: −9 = −16 + 7'],['11010','5-bit: −6 = −16 + 10'],['10100','5-bit: −12 = −16 + 4'],['110100','6-bit sign-extended −12'],['101110','6-bit: −18 = −32 + 14'],['1101110','7-bit: −18 = −64 + 46, 46 = 32+8+4+2'],['10111100','8-bit: −68 = −128 + 60, 60 = 32+16+8+4'],['10110010','8-bit: −78 = −128 + 50, 50 = 32+16+2']];
+ $$('conv',L.map(([b,l])=>`<p style="margin:12px 0 0"><b>${l}</b></p>`+wt(b,1)).join(''))}
+// Problems
+$$('u-probs',[[7,12,0],[11,13,0],[13,10,0],[9,6,1],[15,15,1]].map(([a,b,ex],i)=>{const r=uns(a,b,4),id=ex?'U'+(i+1):'U'+(i+1);
+ const rows=r.R.map(x=>`<tr><td class="k">${x[0]}</td><td class="m">${x[1]}</td><td class="m">${x[2]}</td><td class="m">${x[3].length?(x[5]?U(x[3],3):x[3]):''}</td><td class="m">${r.m}</td><td>${x[4]}</td></tr>`).join('');
+ return card(id,`${a} × ${b} = ${a*b}`,ex,`$M=${a}=${r.m}_2,\\ Q=${b}=${P(b,4)}_2,\\ N=4,\\ C=0,\\ A=0000$. Underlined bit = $Q_0$, the bit checked.`,hd('Step','C','A','Q','M','Debugging / What &amp; How')+'<tbody>'+rows+'</tbody>',V(`<p>$AQ$ = ${r.AQ.slice(0,4)} ${r.AQ.slice(4)} (ignore $C$):</p>`+wt(r.AQ,0,4)))}).join(''));
+$$('b-probs',[[7,3,4,0],[-6,-9,5,0],[12,-5,5,0],[5,-4,4,1],[-7,6,4,1]].map(([a,b,n,ex],i)=>{const r=bth(a,b,n);
+ const rows=r.R.map(x=>`<tr><td class="k">${x[0]}</td><td class="m">${x[1]}</td><td class="m">${x[5]?U(x[2],n-1):x[2]}</td><td class="m">${x[5]?U(x[3],0):x[3]}</td><td class="m">${r.m}</td><td>${x[4]}</td></tr>`).join('');
+ const p=a*b,ab=r.AQ;let extra='';
+ if(p<0){const neg=T(-p,2*n);extra=`<p>Cross-check: invert and add 1: ${ab} → ${neg} = ${-p}, so the value is $-${-p}$.</p>`}
+ return card('B'+(i+1),`(${a}) × (${b}) = ${p>0?'+':''}${p}`,ex,`$N=${n}$ (needs ${n} signed bits). $M=${a}=${r.m}_2,\\ -M=${r.nm}_2,\\ Q=${b}=${T(b,n)}_2,\\ A=${'0'.repeat(n)},\\ Q_{-1}=0$. Underlined: $Q_0$ and $Q_{-1}$.`,hd('Step','A','Q','Q₋₁','M','Debugging / What &amp; How')+'<tbody>'+rows+'</tbody>',V(`<p>$AQ$ = ${ab.slice(0,n)} ${ab.slice(n)} as a ${2*n}-bit 2&rsquo;s complement number:</p>`+wt(ab,1,n)+extra))}).join(''));
+const dv=(rest,L)=>L.map(([a,b,ex],i)=>{const r=div(a,b,rest),n=r.n,id=(rest?'R':'NR')+(i+1);
+ const rows=r.R.map(x=>{const hasQ=x.length==5;return`<tr><td class="k">${x[0]}</td><td class="m">${x[4]?U(x[1],0):x[1]}</td><td class="m">${x[2]}</td><td class="m">${r.m}</td><td>${x[3]}</td></tr>`}).join('');
+ return card(id,`${a} ÷ ${b}`,ex,`$Q=${a}=${r.Q0}_2$ ($N=${n}$), $M=${b}\\to${r.m}_2$ (extra sign bit), $-M=${r.nm}_2$, $A=${'0'.repeat(n+1)}$. Underlined bit = MSB of $A$ (sign).`,hd('Step','A','Q','M','Debugging / What &amp; How')+'<tbody>'+rows+'</tbody>',V(`<p>Quotient $Q=${r.q}_2=${r.qv}$, remainder $A=${r.A}_2=${r.rv}$. Check: $${b}\\times${r.qv}+${r.rv}=${b*r.qv+r.rv}$ ✓.</p>`+(rest?'':`<p>${r.s7?'This example <b>needed</b> the final S7 restoration.':'This example did <b>not</b> need S7 (final $A$ was positive).'}</p>`)))}).join('');
+// restoring rows: x length 5 -> flag at [4]
+$$('r-probs',dv(1,[[17,5,0],[13,4,1],[10,3,1]]));
+$$('n-probs',dv(0,[[14,3,0],[11,3,0],[13,5,1],[13,4,1]]));
+// Flowcharts
+function fc(W,H,ns,es,cap){let s=`<figure class="fig"><div class="scroll"><svg viewBox="0 0 ${W} ${H}" style="min-width:${W}px" role="img" aria-label="${cap}">`;
+ for(const [k,x,y,w,h,t] of ns){const L=(t||'').split('|');let sh='';
+  if(k=='b')sh=`<rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" fill="#E6EAF5" stroke="#1E3A8A" stroke-width="2"/>`;
+  if(k=='t')sh=`<rect x="${x-w/2}" y="${y-h/2}" rx="${h/2}" width="${w}" height="${h}" fill="#DCF2EF" stroke="#0D9488" stroke-width="2"/>`;
+  if(k=='d')sh=`<polygon points="${x},${y-h/2} ${x+w/2},${y} ${x},${y+h/2} ${x-w/2},${y}" fill="#F3F4F6" stroke="#0D9488" stroke-width="2"/>`;
+  s+=sh+`<text class="t" font-size="${k=='x'?13:12.5}" fill="#111827" text-anchor="middle" ${k=='x'?'font-style="italic" ':''}font-weight="600">${L.map((l,i)=>`<tspan x="${x}" y="${y+(i-(L.length-1)/2)*15+4.5}">${l}</tspan>`).join('')}</text>`}
+ for(const [p,lb,lx,ly,na] of es){s+=`<polyline points="${p}" fill="none" stroke="#111827" stroke-width="1.6"${na?'':' marker-end="url(#ah-ink)"'}/>`;if(lb)s+=`<text class="t" x="${lx}" y="${ly}" font-size="12" font-weight="700" fill="#0D9488">${lb}</text>`}
+ return s+'</svg></div><figcaption><b>Flowchart.</b> '+cap+'</figcaption></figure>'}
+$$('f-um',fc(560,470,[['t',280,26,110,34,'START'],['b',280,88,300,52,'C ← 0, A ← 0|M ← Multiplicand, Q ← Multiplier|N ← Count'],['d',280,190,180,80,'Q₀ = 1 ?'],['b',470,190,150,44,'C, A ← A + M'],['b',280,290,240,48,'RS(C, A, Q)|N ← N − 1'],['d',280,390,180,80,'N = 0 ?'],['t',470,390,100,34,'END'],['x',470,430,0,0,'Product in AQ']],
+ [['280,43 280,62'],['280,114 280,150'],['370,190 395,190','Yes',374,182],['470,212 470,290 400,290'],['190,190 120,190 120,290 160,290','No',130,182],['280,314 280,350'],['370,390 420,390','Yes',374,382],['190,390 40,390 40,128 280,128','No',150,382]],'Unsigned binary multiplication.'));
+$$('f-bt',fc(560,480,[['t',280,24,110,34,'START'],['b',280,82,330,50,'A ← 0, Q₋₁ ← 0|M ← Multiplicand, Q ← Multiplier|N ← Count'],['d',280,178,200,76,'Q₀ Q₋₁ = ?'],['b',90,262,130,44,'A ← A − M'],['b',470,262,130,44,'A ← A + M'],['b',280,350,330,46,'ARS(A, Q, Q₋₁)|N ← N − 1'],['d',280,428,180,76,'N = 0 ?'],['t',470,428,100,34,'END'],['x',470,468,0,0,'Product in AQ']],
+ [['280,41 280,57'],['280,107 280,140'],['180,178 90,178 90,240','10',100,170],['380,178 470,178 470,240','01',430,170],['280,216 280,327','00 / 11',288,270],['90,284 90,350 115,350'],['470,284 470,350 445,350'],['280,373 280,390'],['370,428 420,428','Yes',374,420],['190,428 12,428 12,118 280,118','No',150,420]],"Booth's algorithm."));
+$$('f-rd',fc(560,510,[['t',280,24,110,34,'START'],['b',280,80,330,50,'A ← 0 (n+1 bits), M ← Divisor (n+1 bits)|Q ← Dividend, N ← n'],['b',280,148,240,40,'LS(A, Q)  (Q₀ blank)'],['b',280,214,240,40,'A ← A − M'],['d',280,292,200,80,'A < 0 ?|(MSB = 1)'],['b',470,292,150,64,'Q₀ ← 0|A ← A + M|(restore)'],['b',280,380,200,40,'Q₀ ← 1'],['d',280,458,200,84,'N ← N − 1|N = 0 ?'],['t',470,458,100,34,'END'],['x',470,496,0,0,'Q = quotient, A = remainder']],
+ [['280,41 280,55'],['280,105 280,128'],['280,168 280,194'],['280,234 280,252'],['280,332 280,360','No',288,350],['380,292 395,292','Yes',380,284],['470,324 470,380 380,380'],['280,400 280,416'],['380,458 420,458','Yes',384,450],['180,458 20,458 20,116 280,116','No',150,450]],'Restoring division.'));
+$$('f-nr',fc(560,535,[['t',280,24,110,34,'START'],['b',280,78,330,48,'A ← 0, M ← Divisor (n+1 bits)|Q ← Dividend, N ← n'],['b',280,138,240,38,'LS(A, Q)  (Q₀ blank)'],['d',280,212,200,76,'A ≥ 0 ?|(MSB = 0)'],['b',95,212,130,44,'A ← A − M'],['b',465,212,130,44,'A ← A + M'],['d',280,314,200,76,'new A ≥ 0 ?'],['b',95,314,130,40,'Q₀ ← 1'],['b',465,314,130,40,'Q₀ ← 0'],['d',280,424,200,76,'N ← N − 1|N = 0 ?'],['b',470,424,150,56,'If A < 0:|A ← A + M|(S7 restore)'],['t',470,508,100,32,'END'],['x',250,512,0,0,'Q = quotient, A = remainder']],
+ [['280,41 280,54'],['280,102 280,119'],['280,157 280,174'],['180,212 160,212','Yes',160,204],['380,212 400,212','No',384,204],['95,234 95,262 280,262',0,0,0,1],['465,234 465,262 280,262',0,0,0,1],['280,262 280,276'],['180,314 160,314','Yes',160,306],['380,314 400,314','No',384,306],['95,334 95,372 280,372',0,0,0,1],['465,334 465,372 280,372',0,0,0,1],['280,372 280,386'],['380,424 395,424','Yes',380,416],['470,452 470,492'],['180,424 20,424 20,110 280,110','No',150,416]],'Non-restoring division.'));
+addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false})});
+</script></body></html>

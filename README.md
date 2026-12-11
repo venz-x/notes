@@ -22,10 +22,12 @@ A lightweight, searchable hub for my university study notes, hosted directly on 
 * [ETE 04](https://venz-x.github.io/notes/#communication/ETE_04.html)
 * [ETE 05](https://venz-x.github.io/notes/#communication/ETE_05.html)
 * [ETE 06](https://venz-x.github.io/notes/#communication/ETE_06.html)
+* [ETE 07](https://venz-x.github.io/notes/#communication/ETE_07.html)
 
 ### Computer Architecture
 * [Computer Architecture 01](https://venz-x.github.io/notes/#computer-arch/com-arch_01.html)
 * [Computer Architecture 02](https://venz-x.github.io/notes/#computer-arch/com-arch_02.html)
+* [Computer Architecture 03](https://venz-x.github.io/notes/#computer-arch/com-arch_03.html)
 
 ### Microprocessor
 * [8086 Memory Banking](https://venz-x.github.io/notes/#microprocessor/8086-memory-banking.html)
@@ -67,10 +69,12 @@ notes/
 │   ├── ETE_03.html
 │   ├── ETE_04.html
 │   ├── ETE_05.html
-│   └── ETE_06.html
+│   ├── ETE_06.html
+│   └── ETE_07.html
 ├── computer-arch/
 │   ├── com-arch_01.html
-│   └── com-arch_02.html
+│   ├── com-arch_02.html
+│   └── com-arch_03.html
 └── microprocessor/
     ├── 8086-memory-banking.html
     ├── Micro-01-02.html
